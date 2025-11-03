@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網頁程式設計 - 教材介紹</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 莫蘭迪色系 */
+    body { background-color: #f4f0ec; color: #3f3d3c; }
+    .navbar { background-color: #8fa1b3; }
+    .navbar .nav-link.active { background-color: #75879a; color: #fff; border-radius: 5px; }
+
+    h2 { text-align: center; margin-bottom: 2rem; text-shadow: 0 0 5px #8fa1b3; }
+
+    /* 去掉 card 邊框 */
+    .card { background-color: transparent; border: none; margin-bottom: 2rem; }
+
+    .book-img { width: 100%; max-height: 250px; object-fit: cover; }
+    .btn-primary { background-color: #75879a; border: none; }
+    .btn-primary:hover { background-color: #5f6b7a; }
+
+    .btn-secondary { background-color: #a1a0a0; border: none; color: #3f3d3c; }
+    .btn-secondary:hover { background-color: #888585; color: #fff; }
+
+    .btn-switch { background-color: #75879a; color: #fff; }
+    .btn-switch:hover { background-color: #5f6b7a; }
+
+    /* 卡片 hover 效果去掉陰影，只微調位置 */
+    .card-hover:hover { transform: translateY(-3px); transition: all 0.3s ease; }
+
+    /* 卡片排版 */
+    .card-body h4 { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網頁程式設計</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="who.html">授課教師</a></li>
+          <li class="nav-item"><a class="nav-link active" href="textbook.html">課本介紹</a></li>
+          <li class="nav-item"><a class="nav-link" href="when.html">上課時間</a></li>
+          <li class="nav-item"><a class="nav-link" href="how.html">課程評分</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主體內容 -->
+  <div class="container mb-5">
+    <h2>教材介紹</h2>
+
+    <!-- 第一冊 -->
+    <div class="card card-hover">
+      <div class="row g-0 align-items-center">
+        <div class="col-md-4 text-center p-3">
+          <img src="textbook1.webp" class="book-img" alt="教材封面">
+        </div>
+        <div class="col-md-8">
+          <div class="card-body">
+            <h4>網頁設計完全攻略 HTML、CSS、JavaScript、Bootstrap、jQuery、Vue.js、RWD｜搭配 ChatGPT 效率加倍</h4>
+            <div class="d-flex gap-2 mt-2">
+              <a href="https://www.books.com.tw/products/0010976577" target="_blank" class="btn btn-primary">購買連結</a>
+              <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalBook1">看詳情</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二冊 -->
+    <div class="card card-hover">
+      <div class="row g-0 align-items-center">
+        <div class="col-md-4 text-center p-3">
+          <img src="textbook2.webp" class="book-img" alt="教材封面">
+        </div>
+        <div class="col-md-8 text-center text-md-start">
+          <h4>跟著實務學習 HTML、CSS、JavaScript、Bootstrap、JQuery、JQueryMobile 網頁設計</h4>
+          <div class="d-flex gap-2 justify-content-center justify-content-md-start mt-2">
+            <a href="https://www.books.com.tw/products/0010977667" target="_blank" class="btn btn-primary">購買連結</a>
+            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalBook2">看詳情</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回首頁按鈕 -->
+    <div class="text-center my-4">
+      <a href="index.html" class="btn btn-dark btn-lg">回首頁</a>
+    </div>
+  </div>
+
+  <!-- Modal 第一冊 -->
+  <div class="modal fade" id="modalBook1" tabindex="-1" aria-labelledby="modalBook1Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalBook1Label">網頁設計完全攻略 詳細介紹</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          除了分篇分章進行語法教學，目前最熱門的【ChatGPT】也是重要主題，介紹如何使用 ChatGPT 學習網頁設計，包括撰寫網頁程式、解讀程式、加註解、除錯、查詢語法、尋求技術支援、出題練習、解題、與其它程式語言做轉換等。<br><br>
+          為了讓讀者體驗如何將各種語法活用到實際網頁設計，不再陷入只會語法卻不知如何活用的窘境，我們設計了【三大響應式網頁範例】－【圖庫網站】、【旅遊網站】和【部落格網站】，第一個範例使用 HTML 和 CSS 手刻響應式網頁，第二、三個範例使用 HTML、CSS 和 Bootstrap 開發響應式網頁，範例精美，對於開發、教學或專題製作都很有參考價值。
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-switch" id="switchToBook2">看另一本書</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 第二冊 -->
+  <div class="modal fade" id="modalBook2" tabindex="-1" aria-labelledby="modalBook2Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalBook2Label">跟著實務學習 詳細介紹</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          本書主要介紹網站開發的前端技術為主，以HTML 5、CSS 3、JavaScript、jQuery為基礎，搭配最新的Bootstrap 5前端框架開發行動優先的響應式網頁，同時介紹使用jQuery Mobile製作跨平台行動網頁，逐步引導初學者邁向網頁設計高手的坦途。<br><br>
+          ．易學：經過初學者試讀，按圖索驥，可以完整重現書中範例，初學者好上手，並配合大量範例了解如何整合運用。<br>
+          ．易教：本書經過與初學者或開發人員試教，修改內容與作法，去蕪存菁，教師免備課。<br>
+          ．易懂：以圖文並茂方式逐步解說，內文融入ITS HTML & CSS國際認證知識，同時附上兩份國際認證模擬試題，讓讀者具考取認照的能力。
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-switch" id="switchToBook1">看另一本書</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 切換 Modal
+    document.getElementById("switchToBook2").addEventListener("click", function() {
+      const book1 = bootstrap.Modal.getInstance(document.getElementById("modalBook1"));
+      book1.hide();
+      setTimeout(() => new bootstrap.Modal(document.getElementById("modalBook2")).show(), 500);
+    });
+
+    document.getElementById("switchToBook1").addEventListener("click", function() {
+      const book2 = bootstrap.Modal.getInstance(document.getElementById("modalBook2"));
+      book2.hide();
+      setTimeout(() => new bootstrap.Modal(document.getElementById("modalBook1")).show(), 500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>課程評分 - 網頁程式設計</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 莫蘭迪色系 */
+    body { background-color: #f4f0ec; color: #3f3d3c; }
+    .navbar { background-color: #8fa1b3; }
+    .navbar .nav-link.active { background-color: #75879a; color: #fff; border-radius: 5px; }
+
+    /* 標題 */
+    h2 { text-align: center; margin-bottom: 2rem; text-shadow: 0 0 5px #8fa1b3; }
+
+    /* 按鈕 */
+    .btn-success { background-color: #75879a; border: none; }
+    .btn-success:hover { background-color: #5f6b7a; }
+
+    /* 勾選區塊 */
+    .form-check-label { cursor: pointer; }
+
+    /* Modal */
+    .modal-content { background-color: #d6d3ce; color: #3f3d3c; }
+    .modal-header, .modal-footer { border: none; }
+
+    /* 卡片去掉 */
+    .card { background-color: transparent; border: none; padding: 0; margin: 0; }
+  </style>
+</head>
+<body>
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網頁程式設計</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="who.html">授課教師</a></li>
+          <li class="nav-item"><a class="nav-link" href="textbook.html">課本介紹</a></li>
+          <li class="nav-item"><a class="nav-link" href="when.html">上課時間</a></li>
+          <li class="nav-item"><a class="nav-link active" href="how.html">課程評分</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主體內容 -->
+  <div class="container">
+    <h2>期中報告注意事項與評分標準</h2>
+
+    <!-- 期中評分標準 -->
+    <div class="mb-4">
+      <h4>期中評分標準</h4>
+      <ul>
+        <li>創意與主題性：20%</li>
+        <li>美觀與設計感：25%</li>
+        <li>內容完整度：30%</li>
+        <li>分組合作與分工：15%</li>
+        <li>報告表現：10%</li>
+      </ul>
+    </div>
+
+    <!-- 期中主題與內容要求 -->
+    <div class="mb-4">
+      <h4>期中主題與內容要求</h4>
+      <p>主題不限，但須展現課程所學</p>
+
+      <div id="checkboxList">
+        <div class="form-check mb-1">
+          <input class="form-check-input" type="checkbox" value="HTML 基本架構" id="item1">
+          <label class="form-check-label" for="item1">HTML 基本架構</label>
+        </div>
+        <div class="form-check mb-1">
+          <input class="form-check-input" type="checkbox" value="嵌入內容（如：圖片/聲音/影片/地圖等）" id="item2">
+          <label class="form-check-label" for="item2">嵌入內容（如：圖片/聲音/影片/地圖等）</label>
+        </div>
+        <div class="form-check mb-1">
+          <input class="form-check-input" type="checkbox" value="表格 <table>" id="item3">
+          <label class="form-check-label" for="item3">表格 &lt;table&gt;</label>
+        </div>
+        <div class="form-check mb-1">
+          <input class="form-check-input" type="checkbox" value="表單 <form>" id="item4">
+          <label class="form-check-label" for="item4">表單 &lt;form&gt;</label>
+        </div>
+        <div class="form-check mb-1">
+          <input class="form-check-input" type="checkbox" value="CSS 美化" id="item5">
+          <label class="form-check-label" for="item5">CSS 美化</label>
+        </div>
+      </div>
+
+      <!-- 自訂項目輸入 -->
+      <div class="input-group my-3">
+        <input type="text" class="form-control" id="customItemInput" placeholder="新增自訂項目">
+        <button class="btn btn-outline-primary" type="button" id="addCustomItem">新增</button>
+      </div>
+
+      <!-- 送出按鈕 -->
+      <button class="btn btn-success" id="submitReport">送出</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reportModalLabel">您的期中報告包含以下內容</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="modalBodyContent"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾 -->
+  <footer class="bg-dark text-white text-center p-3 mt-5">
+    &copy; 2025 網頁程式設計課程
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 新增自訂項目
+    const addBtn = document.getElementById("addCustomItem");
+    const customInput = document.getElementById("customItemInput");
+    const checkboxList = document.getElementById("checkboxList");
+
+    addBtn.addEventListener("click", () => {
+      const value = customInput.value.trim();
+      if (!value) return;
+
+      const id = "custom" + Date.now();
+      const div = document.createElement("div");
+      div.className = "form-check mb-1";
+      div.innerHTML = `
+        <input class="form-check-input" type="checkbox" value="${value}" id="${id}" checked>
+        <label class="form-check-label" for="${id}">${value}</label>
+      `;
+      checkboxList.appendChild(div);
+      customInput.value = "";
+    });
+
+    // 送出按鈕
+    const submitBtn = document.getElementById("submitReport");
+    submitBtn.addEventListener("click", () => {
+      const checkedItems = Array.from(checkboxList.querySelectorAll("input[type=checkbox]:checked"))
+                                .map(input => input.value);
+      const modalBody = document.getElementById("modalBodyContent");
+      if (checkedItems.length === 0) {
+        modalBody.innerHTML = "您尚未勾選任何項目。";
+      } else {
+        modalBody.innerHTML = "<ul>" + checkedItems.map(i => `<li>${i}</li>`).join("") + "</ul>";
+      }
+      const reportModal = new bootstrap.Modal(document.getElementById("reportModal"));
+      reportModal.show();
+    });
+  </script>
+</body>
+</html>

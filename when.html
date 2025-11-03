@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上課時間 - 網頁程式設計</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 莫蘭迪色系 */
+    body { background-color: #f4f0ec; color: #3f3d3c; }
+    .navbar { background-color: #8fa1b3; }
+    .navbar .nav-link.active { background-color: #75879a; color: #fff; border-radius: 5px; }
+    
+    /* 倒數區塊樣式 */
+    .countdown-card { background-color: #d6d3ce; transition: transform 0.3s, box-shadow 0.3s; }
+    .countdown-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+    /* 表格顏色 */
+    .table-dark { background-color: #75879a !important; color: #fff; }
+    .table-hover tbody tr:hover { background-color: #c8c5bf; }
+
+    /* h2 標題光暈效果 */
+    h2 { text-align: center; margin-bottom: 2rem; text-shadow: 0 0 5px #8fa1b3; }
+  </style>
+</head>
+<body>
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網頁程式設計</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="who.html">授課教師</a></li>
+          <li class="nav-item"><a class="nav-link" href="textbook.html">課本介紹</a></li>
+          <li class="nav-item"><a class="nav-link active" href="when.html">上課時間</a></li>
+          <li class="nav-item"><a class="nav-link" href="how.html">課程評分</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主體內容 -->
+  <div class="container">
+    <h2>上課時間與授課進度</h2>
+
+    <!-- 倒數區塊 -->
+    <div class="row mb-4">
+      <div class="col-md-6 mb-2">
+        <div class="countdown-card text-center p-3">
+          <h5>距離下一次上課</h5>
+          <p id="nextClassCountdown">計算中...</p>
+        </div>
+      </div>
+      <div class="col-md-6 mb-2">
+        <div class="countdown-card text-center p-3">
+          <h5>距離期末報告</h5>
+          <p id="finalExamCountdown">計算中...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 固定上課時段 -->
+    <div class="card p-4 my-4" style="background-color:#d6d3ce;">
+      <h4>固定上課時段</h4>
+      <table class="table table-striped mt-3">
+        <thead class="table-dark">
+          <tr>
+            <th>星期</th>
+            <th>時間</th>
+            <th>教室</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>星期三</td><td>18:30 - 20:55</td><td>AIA0204 電腦教室</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 授課大綱 -->
+    <h4 class="mb-3">學期授課大綱</h4>
+    <table class="table table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>週次</th>
+          <th>日期</th>
+          <th>授課主題</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>第 1 週</td><td>9/10</td><td>認識 HTML 與網頁開發工具</td></tr>
+        <tr><td>第 2 週</td><td>9/17</td><td>網頁圖文、超連結、音效與影片</td></tr>
+        <tr><td>第 3 週</td><td>9/24</td><td>表格的設計</td></tr>
+        <tr><td>第 4 週</td><td>10/1</td><td>表單的設計</td></tr>
+        <tr><td>第 5 週</td><td>10/8</td><td>CSS 基礎</td></tr>
+        <tr><td>第 6 週</td><td>10/15</td><td>CSS 顏色、文字、段落與列表設計</td></tr>
+        <tr><td>第 7 週</td><td>10/22</td><td>CSS 背景、區域與外框設計</td></tr>
+        <tr><td>第 8 週</td><td>10/29</td><td>CSS 變形、轉換與動畫設計</td></tr>
+        <tr class="table-warning"><td>第 9 週</td><td>11/5</td><td><strong>期中報告</strong></td></tr>
+        <tr><td>第 10 週</td><td>11/12</td><td>JavaScript 語言、變數與運算子</td></tr>
+        <tr><td>第 11 週</td><td>11/19</td><td>JavaScript 流程控制</td></tr>
+        <tr><td>第 12 週</td><td>11/26</td><td>JavaScript 陣列與函式</td></tr>
+        <tr><td>第 13 週</td><td>12/3</td><td>jQuery 基礎與選擇器的使用</td></tr>
+        <tr><td>第 14 週</td><td>12/10</td><td>jQuery 函式、特效與事件應用</td></tr>
+        <tr><td>第 15 週</td><td>12/17</td><td>Bootstrap 套件與基礎元件使用</td></tr>
+        <tr><td>第 16 週</td><td>12/24</td><td>Bootstrap JS 互動組件</td></tr>
+        <tr><td>第 17 週</td><td>12/31</td><td>jQueryMobile 跨平台網頁設計</td></tr>
+        <tr class="table-danger"><td>第 18 週</td><td>1/7</td><td><strong>期末報告</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="bg-dark text-white text-center p-3 mt-5">
+    &copy; 2025 網頁程式設計課程
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // === 計算「下一次星期三晚上18:30」 ===
+    function getNextWednesday() {
+      const now = new Date();
+      const next = new Date(now);
+      next.setDate(now.getDate() + ((3 - now.getDay() + 7) % 7 || 7));
+      next.setHours(18, 30, 0, 0);
+      return next;
+    }
+    const finalExam = new Date("2026-01-07T18:30:00");
+
+    function updateCountdown() {
+      const now = new Date();
+      const nextClass = getNextWednesday();
+
+      let diffNext = nextClass - now;
+      const daysNext = Math.floor(diffNext / (1000 * 60 * 60 * 24));
+      const hoursNext = Math.floor((diffNext / (1000 * 60 * 60)) % 24);
+      const minsNext = Math.floor((diffNext / (1000 * 60)) % 60);
+      document.getElementById("nextClassCountdown").innerText =
+        `${daysNext} 天 ${hoursNext} 小時 ${minsNext} 分鐘`;
+
+      let diffFinal = finalExam - now;
+      const daysFinal = Math.floor(diffFinal / (1000 * 60 * 60 * 24));
+      const hoursFinal = Math.floor((diffFinal / (1000 * 60 * 60)) % 24);
+      const minsFinal = Math.floor((diffFinal / (1000 * 60)) % 60);
+      document.getElementById("finalExamCountdown").innerText =
+        `${daysFinal} 天 ${hoursFinal} 小時 ${minsFinal} 分鐘`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
+</body>
+</html>

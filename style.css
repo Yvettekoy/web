@@ -1,0 +1,158 @@
+/* ----------------- 通用樣式 ----------------- */
+body {
+  font-family: "微軟正黑體", sans-serif;
+  background-color: #f6f5f3; /* 柔和米灰色 */
+  color: #3b3b3b;
+  margin: 0;
+  padding: 0;
+}
+
+/* 導覽列 */
+.navbar {
+  background-color: #b7c4cf; /* 柔和莫蘭迪藍灰色 */
+}
+.navbar a.nav-link {
+  color: white;
+  font-weight: 500;
+}
+.navbar a.nav-link:hover,
+.navbar a.nav-link.active {
+  color: #f5f4f2;
+  text-decoration: underline;
+}
+
+/* 頁首標題 hover 光暈效果 */
+header h1 {
+  font-family: "Pacifico", cursive;
+  font-size: 2.6rem;
+  transition: all 0.4s ease;
+}
+header h1:hover {
+  text-shadow: 0 0 10px rgba(255,255,255,0.8),
+               0 0 25px rgba(170,200,255,0.9);
+}
+
+/* ----------------- 主體內容 ----------------- */
+.container {
+  padding: 30px 8%;
+}
+
+h2, h3, h4 {
+  color: #36454f;
+}
+
+/* ----------------- Card / 區塊效果 ----------------- */
+.card-hover {
+  background-color: #e9ddd5; /* section 主色 */
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* 按鈕樣式 */
+.btn-primary {
+  background-color: #8fa1b3;
+  border-color: #8fa1b3;
+}
+.btn-primary:hover {
+  background-color: #75879a;
+  border-color: #75879a;
+}
+.btn-secondary {
+  background-color: #d8e2dc;
+  border-color: #d8e2dc;
+  color: #3b3b3b;
+}
+.btn-secondary:hover {
+  background-color: #c0c9c2;
+  color: #3b3b3b;
+}
+
+/* 圖片大小統一 */
+.book-img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+/* 表格 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th {
+  background-color: #36454f;
+  color: white;
+  padding: 10px;
+}
+table td {
+  padding: 10px;
+  background-color: #e9ddd5;
+  vertical-align: middle;
+}
+
+/* ----------------- 上課地圖 ----------------- */
+.location-title {
+  text-align: center;
+  font-weight: 600;
+  margin: 40px 0 15px 0;
+  color: #36454f;
+}
+iframe {
+  display: block;
+  margin: 0 auto 10px auto;
+  border-radius: 10px;
+  width: 55%;
+  height: 280px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.map-note {
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 50px;
+}
+
+/* ----------------- main/aside 配置 ----------------- */
+main {
+  display: flex;
+  padding: 50px 8%;
+  gap: 0; /* 左右貼在一起 */
+}
+main section {
+  flex: 0 0 60%;
+  background-color: #e9ddd5;
+  padding: 25px;
+  margin: 0;
+}
+main aside {
+  flex: 0 0 40%;
+  background-color: #d8e2dc;
+  padding: 25px;
+  margin: 0;
+}
+
+/* ----------------- footer ----------------- */
+footer {
+  background-color: #b7c4cf;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+}
+
+/* ----------------- Modal 調整 ----------------- */
+.modal-content {
+  background-color: #f6f5f3;
+  color: #3b3b3b;
+}
+
+/* ----------------- 表單/Checkbox ----------------- */
+.form-check-input {
+  margin-right: 10px;
+}
